@@ -21,5 +21,5 @@ A simple embedded C++ project for the **Electrosmith Daisy Seed** that turns fiv
 
 ## How It Works
 1. **Initialization:** Configures the Daisy Seed hardware, initializes `TIM_3` with a prescaler of `199` (producing a 1 MHz timer clock), and sets up GPIO pins `D0`–`D4` with software debouncing (`100 Hz` update rate) and `NOPULL` configuration for external pull-down circuits.
-2. **Frequency Calculation:** The `setTone()` function converts target musical frequencies into timer periods using $\text{Period} = \frac{1,000,000}{\text{Frequency}}$ and applies a 50% duty cycle.
+2. **Frequency Calculation:** The `setTone()` function converts target musical frequencies into timer periods using $$\text{Period} = \frac{1,000,000}{\text{Frequency}}$$ and applies a 50% duty cycle.
 3. **Main Loop:** Polls and debounces all five switches every `10ms`. Pressing a button triggers its corresponding frequency, turns on the onboard LED, and resets a `sustain` counter (`70`) that counts down by `10` per loop cycle until muting the output.
